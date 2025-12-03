@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>게시글 상세보기 - FB Q&A</title>
+  <link rel="stylesheet" href="/css/read.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/a11y-dark.min.css">
+</head>
+<body>
+  <!-- 네비게이션 바 -->
+  <nav class="navbar">
+    <h3 class="blink">View Post Details</h3>
+  </nav>
+  
+  <!-- 왼쪽 목록보기 사이드 모달 (변경 없음) -->
+  <div id="sideModal">
+    <div>
+      <h4>📋 목록</h4>
+      <button onclick="closeSidebar()">✖</button>
+    </div>
+    <div id="sidebarContent">
+      <p>불러오는 중...</p>
+    </div>
+  </div>
+  <button id="openSidebarBtn" class="btn">목록 보기</button>
+  
+  <!-- 전체 컨테이너: 중앙 메인 컨텐츠와 오른쪽 추천 댓글 사이드바 -->
+  <div class="container">
+    <!-- 중앙 메인 컨텐츠 -->
+    <div class="main-content">
+      <div class="post-container">
+        <h1 id="postTitle" class="post-title"></h1>
+        <div id="postMeta" class="post-meta"></div>
+        <div id="postSubstance" class="post-substance"></div>
+        <div id="postContent" class="post-content">
+          <pre><code class="lang-javascript"></code></pre>
+        </div>
+        <button id="editBtn" style="display:none;" onclick="goToEdit()">Edit</button>
+        <button id="deleteBtn" style="display:none;" onclick="deletePost()">Delete</button>
+        <div id="fileAttachments" class="file-list"></div>
+      </div>
+      
+      <!-- 댓글 작성 및 목록 -->
+      <div class="comments-section">
+        <h3>Your Answer</h3>
+        <form id="commentForm" class="comment-form" onsubmit="submitComment(event)">
+          <textarea id="content" placeholder="댓글을 입력하세요. 주제와 무관한 댓글, 타인의 권리를 침해하거나 명예를 훼손하는 게시물은 제재 대상이 될 수 있습니다.(1000자 내외)" rows="6"></textarea>
+          <label for="anonymous">
+            <input type="checkbox" id="anonymous" name="anonymous">
+            익명으로 댓글 달기
+          </label>
+			<button type="submit" class="btn">Post Your Answer</button>
+			<a href="/board/list" class="btn list-btn">List</a>
+  
+        </form>
+        <div id="liveCommentList">
+          <!-- 댓글들은 JS에서 동적으로 삽입 -->
+        </div>
+      </div>
+    </div>
+    
+    <!-- 오른쪽 추천 댓글 사이드바 -->
+    <div class="recommended-sidebar">
+      <h3>실시간 추천 댓글</h3>
+      <div id="recommendedComments">
+        <!-- 추천 댓글들은 JS에서 동적으로 삽입 -->
+      </div>
+    </div>
+  </div>
+  
+  <!-- 답변 모달 (답변 버튼 클릭 시 해당 버튼 바로 아래에 표시) -->
+  <div id="replyModal" class="reply-modal">
+    <div class="reply-modal-content">
+      <span class="close" onclick="closeReplyModal()">×</span>
+      <textarea id="replyContent" placeholder="답변을 입력하세요." rows="4"></textarea>
+      <button class="btn" onclick="submitReply()">답변 등록</button>
+    </div>
+  </div>
+  
+  <button id="editBtn" style="display:none;" onclick="goToEdit()">수정</button>
+  <button id="deleteBtn" style="display:none;" onclick="deletePost()">삭제</button>
+  
+  <!-- 로딩 및 에러 메시지를 위한 요소 추가 -->
+  <div id="loading" style="display: none;">로딩 중...</div>
+  <div id="errorMsg" style="display: none; color: red;"></div>
+  
+  <!-- Highlight.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+  <!-- 외부 JS 파일 참조 -->
+  <script src="/js/read.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+   "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.iclass.wos.mapper.QnaMapper">    
+
+    <!-- 새로운 게시글 추가 -->
+    <insert id="insert" parameterType="QnaBoardDto">
+    INSERT INTO QNA_BOARD (idx, writer, title, substance, content, lang, views, 
+    					   is_deleted, deleted_by, createdAt)
+    VALUES (QNA_BOARD_SEQ.NEXTVAL, #{writer, jdbcType=VARCHAR}, #{title, jdbcType=VARCHAR}, 
+    		#{substance, jdbcType=VARCHAR}, #{content, jdbcType=CLOB}, #{lang}, #{views}, 
+    		'N', #{deletedBy, jdbcType=VARCHAR}, SYSTIMESTAMP)
+    		
+   	<!-- 게시글 번호를 생성 후 반환 -->	   
+    <selectKey keyProperty="idx" resultType="int" order="AFTER">
+        SELECT QNA_BOARD_SEQ.CURRVAL FROM DUAL
+    </selectKey>
+	</insert>
+	
+	<!-- 모든 게시글 조회 (오름차순 정렬) -->
+	<select id="post" resultType="QnaBoardDto">
+	  SELECT idx, title, writer, createdAt, views
+	  FROM QNA_BOARD
+	  WHERE is_deleted = 'N'
+	  ORDER BY idx DESC
+	</select>
+
+    <!-- 특정 게시글 조회 (ID 기준)-->
+    <select id="selectById" parameterType="int" resultType="QnaBoardDto">
+        SELECT idx, writer, title, substance, content, views  FROM QNA_BOARD
+        WHERE idx = #{idx}
+    </select>
+
+    <!-- 특정 게시글 조회 (리스트 형식) -->
+    <select id="selectList" parameterType="int" resultType="QnaBoardDto">
+        SELECT idx, writer, title, substance, content,  views FROM QNA_BOARD
+        WHERE idx = #{idx}
+    </select>
+
+	<!-- 특정 게시글 조회-->
+    <select id="getAllPostShow" resultType="QnaBoardDto">
+        SELECT idx, writer, title, substance, content,  views FROM QNA_BOARD ORDER BY idx ASC
+    </select>
+    
+    <!-- 특정 게시글 상세 조회 -->
+	<select id="setReadIdx" parameterType="int" resultType="QnaBoardDto">	
+    	SELECT * FROM QNA_BOARD WHERE IDX=#{idx}  
+	</select>
+	
+	<!-- 게시글 검색 -->
+	<select id="searchByKeyword" resultType="QnaBoardDto">
+	  SELECT * FROM QNA_BOARD
+	  WHERE LOWER(title) LIKE '%' || LOWER(#{keyword}) || '%'
+	  ORDER BY idx DESC
+	</select>
+	
+	<!-- 게시글 본인 ID인지 검사  -->
+	<select id="findById" resultType="QnaBoardDto">
+	  SELECT * FROM QNA_BOARD WHERE idx = #{idx}
+	</select>
+
+	<update id="softDelete" parameterType="map">
+		  UPDATE QNA_BOARD
+		  SET is_deleted = 'Y',
+		      deleted_by = #{deletedBy, jdbcType=VARCHAR}, 
+		      deleted_at = SYSTIMESTAMP
+		  WHERE idx = #{idx}
+    </update>
+	
+	<!-- 게시글 수정 -->
+	<update id="update" parameterType="QnaBoardDto">
+	  UPDATE QNA_BOARD
+	  SET title = #{title},substance = #{substance}, content = #{content}, lang = #{lang}, updatedAt = #{updatedAt}
+	  WHERE idx = #{idx}
+	</update>
+ 	 
+	<!-- 게시글 조회수 증가 -->
+	<update id="updateViews">	
+  		UPDATE QNA_BOARD SET views = views + 1
+ 		WHERE idx = #{idx}
+	</update> 
+	
+</mapper>

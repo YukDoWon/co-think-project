@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+   "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.iclass.wos.mapper.QnaRecommendMapper">
+
+    <!-- 추천 추가(insert) -->
+    <insert id="insert" parameterType="QnaRecommendDto">
+        INSERT INTO QNA_RECOMMEND (comment_id, user_id, recommend_time)
+        VALUES (#{commentId}, #{userId}, #{recommendTime,jdbcType=TIMESTAMP})
+    </insert>
+
+    <!-- 특정 댓글과 사용자의 추천 상태 확인 -->
+    <select id="findByCommentAndUser" parameterType="map" resultType="QnaRecommendDto">
+        SELECT * 
+        FROM (
+            SELECT * FROM QNA_RECOMMEND
+            WHERE comment_id = #{commentId} AND user_id = #{userId}
+        ) 
+        WHERE ROWNUM = 1  <!-- ROWNUM을 사용하여 결과가 하나만 반환되도록 제한 -->
+    </select>
+
+    <!-- 추천 취소 -->
+    <delete id="delete" parameterType="QnaRecommendDto">
+        DELETE FROM QNA_RECOMMEND 
+        WHERE comment_id = #{commentId} AND user_id = #{userId}
+    </delete>
+
+</mapper>

@@ -1,0 +1,214 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Pretendard', sans-serif;
+  background: linear-gradient(to bottom right, #29323c, #22303c);
+  background-attachment: fixed;
+  color: #e2e8f0; /* 밝고 선명한 회색-blue tone */
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.06); /* 은은한 라이트 안개 */
+  backdrop-filter: blur(5px);
+  z-index: -1;
+}
+
+/* 네비게이션 바 */
+.navbar {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  padding: 20px 40px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 2rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: #eee;
+  transition: 0.3s;
+}
+
+.brand:hover {
+  color: #e5b80b;
+}
+
+.card-container {
+  background: rgba(40, 40, 40, 0.5);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 1000px;
+  margin: 60px auto;
+  box-shadow: 0 0 30px rgba(0,0,0,0.6);
+}
+
+.sort-menu {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.sort-menu .left-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sort-menu button,
+.sort-menu input[type="text"] {
+  padding: 10px 20px; /* 아이콘과 텍스트의 간격 조정 */
+  border-radius: 6px;
+  border: 1px solid #555;
+  background: #111;
+  color: #eee;
+  display: flex;
+  align-items: center; /* 텍스트와 아이콘 수평 정렬 */
+  gap: 8px; /* 아이콘과 텍스트 사이의 간격 */
+  flex-direction: row; /* 텍스트 왼쪽, 아이콘 오른쪽 */
+  transition: all 0.2s ease;
+}
+
+.sort-menu input[type="text"] {
+  width: 400px;
+  max-width: 100%;
+}
+
+.sort-menu button:hover {
+  background-color: #222;
+  color: #e5b80b;
+  box-shadow: 0 0 10px #e5b80b;
+}
+
+.sort-menu button:active i {
+  transform: scale(1.1); /* 클릭 시 아이콘 크기 약간 커짐 */
+}
+
+/* 버튼 스타일 */
+.btn-custom.write-btn {
+  background-color: #8b5cf6;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+  transition: background-color 0.3s ease;
+}
+
+.btn-custom.write-btn:hover {
+  background-color: #7c3aed;
+}
+
+/* 게시글 테이블 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  background-color: rgba(34, 39, 46, 0.95);  /* 진한 차콜 */
+  text-align: center;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+thead th {
+  padding: 16px;
+  color: #facc15;  /* 노란 포인트 */
+  background-color: rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid #555;
+}
+
+tbody tr {
+  border-bottom: 1px solid #444;
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+tbody td {
+  padding: 14px;
+  color: #f1f5f9;
+}
+
+th:nth-child(1), td:nth-child(1) { width: 8%; }
+th:nth-child(2), td:nth-child(2) { width: 42%; text-align: left; }
+th:nth-child(3), td:nth-child(3) { width: 15%; }
+th:nth-child(4), td:nth-child(4) { width: 20%; }
+th:nth-child(5), td:nth-child(5) { width: 10%; }
+
+/* 페이지네이션 버튼 (이전 / 다음) */
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+  gap: 15px;
+}
+
+.pagination-controls button {
+  padding: 12px 28px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #777;
+  background: linear-gradient(to right, #111, #222);
+  color: #f1f1f1;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
+}
+
+.pagination-controls button:hover:not(:disabled) {
+  background: #222;
+  color: #ffd700;
+  border-color: #ffd700;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+}
+
+.pagination-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 버튼 클릭 애니메이션 */
+.pagination-controls button:active {
+  transform: scale(0.96);
+}
+
+footer {
+   background-color: #343a40; /* Footer 배경색 어둡게 변경 */
+   color: #fff; /* Footer 텍스트 색상 흰색으로 */
+   padding: 2rem 0; /* Footer padding 늘림 */
+}
+
+footer a {
+   color: #fff; /* Footer 링크 색상 흰색으로 */
+   text-decoration: none; /* Footer 링크 밑줄 제거 */
+}
+
+footer a:hover {
+   text-decoration: underline; /* Footer 링크 hover 시 밑줄 */
+}
+
+td:nth-child(2) span.comment-count {
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-left: 6px;
+}

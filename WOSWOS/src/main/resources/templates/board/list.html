@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FB Q&A 게시판</title>
+  <link rel="stylesheet" href="/css/list.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="/main">IT 스킬 허브</a>
+    </div>
+  </nav>
+
+  <div class="card-container">
+    <div class="sort-menu">
+      <div class="left-group">
+        <input type="text" id="searchInput" placeholder="검색어를 입력하세요"/>
+        <button onclick="searchPosts()">검색</button>
+      </div>
+      <button class="btn-custom write-btn" onclick="location.href='/board/write'">글쓰기</button>
+    </div>
+
+    <table class="card-box">
+       <thead>
+	  	  <tr>
+		    <th style="cursor:pointer;" onclick="setSort('latest')">
+  				최신 <span id="sortIcon-latest"></span>
+		    </th>
+		    <th>제목</th>
+		    <th>작성자</th>
+		    <th>작성일</th>
+		    <th style="cursor:pointer;" onclick="setSort('views')">
+  				조회수 <span id="sortIcon-views"></span>
+		    </th>
+		  </tr>
+	   </thead>
+      <tbody id="postTableBody">
+        <!-- 게시글 동적 생성 -->
+      </tbody>
+    </table>
+  </div>
+
+  <nav>
+    <div id="pagination" class="pagination-controls"></div>
+  </nav>
+
+  <footer class="bg-dark text-light py-4">
+    <div class="container text-center">
+      <p>&copy; 2025 IT 스킬 허브. All rights reserved.</p>
+      <p>문의: <a href="mailto:contact@itstudyhub.com" class="text-light">contact@itstudyhub.com</a></p>
+    </div>
+  </footer>
+
+  <script src="/js/list.js"></script>
+</body>
+</html>

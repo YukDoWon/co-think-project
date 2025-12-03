@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+   "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.iclass.wos.mapper.QnaCleanupMapper">
+
+<!-- 원본 테이블 하드딜리트 -->
+
+<delete id="deleteFilesOlderThan" parameterType="int">
+  DELETE FROM QNA_FILE
+  WHERE board_id IN (
+    SELECT idx FROM QNA_BOARD
+    WHERE is_deleted = 'Y' 
+    AND deleted_at &lt; SYSTIMESTAMP
+  )
+</delete>
+
+<delete id="deleteCommentsOlderThan" parameterType="int">
+  DELETE FROM QNA_COMMENTS
+  WHERE post_id IN (
+    SELECT idx FROM QNA_BOARD
+    WHERE is_deleted = 'Y' 
+    AND deleted_at &lt; SYSTIMESTAMP 
+  )
+</delete> 
+
+<delete id="deleteBoardsOlderThan" parameterType="int">
+  DELETE FROM QNA_BOARD
+  WHERE is_deleted = 'Y' 
+  AND deleted_at &lt; SYSTIMESTAMP 
+</delete>
+
+<!-- 로그 테이블 하드딜리트 -->
+
+<delete id="deleteFilesLogOlderThan" parameterType="int">
+  DELETE FROM QNA_FILE_DELETED_LOG
+  WHERE deleted_at &lt; SYSTIMESTAMP 
+</delete>
+
+<delete id="deleteCommentsLogOlderThan" parameterType="int">
+  DELETE FROM QNA_COMMENTS_DELETED_LOG
+  WHERE deleted_at &lt; SYSTIMESTAMP
+</delete>
+
+<delete id="deleteBoardLogOlderThan" parameterType="int">
+  DELETE FROM QNA_DELETED_LOG
+  WHERE deleted_at &lt; SYSTIMESTAMP 
+</delete>
+</mapper>

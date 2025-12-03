@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+   "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+   <mapper namespace= "org.iclass.wos.mapper.QnaCommentsMapper">
+   
+    <insert id="insert" parameterType="QnaCommentsDto">
+	INSERT INTO QNA_COMMENTS 
+	(id, writer, content, post_id, parent_id, is_anonymous, recommend_count, create_at, 
+	 modified_at, deleted_at, is_modified, is_deleted, deleted_by)
+	VALUES 
+	(QNA_COMMENTS_SEQ.NEXTVAL, #{writer}, #{content}, #{postId}, #{parentId, jdbcType=INTEGER}, #{isAnonymous, jdbcType=VARCHAR}, #{recommendCount},
+	CURRENT_TIMESTAMP, #{modifiedAt, jdbcType=TIMESTAMP}, #{deletedAt, jdbcType=TIMESTAMP}, #{isModified, jdbcType=VARCHAR}, 'N', #{deletedBy, jdbcType=TIMESTAMP}) 
+	<selectKey keyProperty="id" resultType="int" order="AFTER">
+	    SELECT QNA_COMMENTS_SEQ.CURRVAL FROM DUAL
+	</selectKey>
+	</insert>
+
+    <select id="selectByPostId" resultType="QnaCommentsDto" parameterType="int">
+		SELECT
+		    c.id, c.writer, c.content, c.post_id AS postId,     
+		    c.parent_id AS parentId, c.is_anonymous,
+		    NVL(r.recommend_count, 0) AS recommendCount,
+		    c.create_at AS createAt, c.modified_at,
+		    c.deleted_at, c.is_modified, c.is_deleted
+		FROM QNA_COMMENTS c
+		LEFT JOIN (
+		    SELECT comment_id, COUNT(*) AS recommend_count
+		    FROM QNA_RECOMMEND
+		    GROUP BY comment_id
+		) r ON c.id = r.comment_id
+		WHERE c.post_id = #{postId}
+		ORDER BY recommendCount DESC, c.create_at DESC
+	</select>
+
+	<!-- 게시글 삭제 시, 댓글 로그 테이블에 저장 -->
+    <update id="softDeleteByPostId" parameterType="map">
+	    UPDATE QNA_COMMENTS
+	    SET is_deleted = 'Y', 
+	    deleted_at = SYSTIMESTAMP,
+	    deleted_by = #{deletedBy, jdbcType=VARCHAR} 
+	    WHERE post_id = #{postId}
+	</update>
+  
+   </mapper>

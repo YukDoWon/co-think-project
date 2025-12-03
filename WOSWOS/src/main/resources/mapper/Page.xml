@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.iclass.wos.mapper.QnaPageMapper">
+
+  <!-- 전체 게시글 수 조회 -->
+  <select id="getAllCount" resultType="int">
+    SELECT COUNT(*) FROM QNA_BOARD WHERE is_deleted = 'N'
+  </select>
+
+  <!-- ✅ 조회수순 정렬 -->
+  <select id="selectPageListByViews" parameterType="map" resultType="QnaBoardDto">
+    SELECT * FROM (
+        SELECT rownum r, f.* 
+        FROM (
+            SELECT * FROM QNA_BOARD 
+            ORDER BY views ${orderDirection}  <!-- 정렬 방향 반영 -->
+        ) f
+    ) 
+    WHERE r BETWEEN #{startNo} AND #{endNo} <!-- startNo와 endNo 파라미터 사용 -->
+</select>
+
+  <!-- ✅ 최신순 정렬 -->
+  <select id="selectPageListByLatest" parameterType="map" resultType="QnaBoardDto">
+    SELECT * FROM (
+        SELECT rownum r, f.* 
+        FROM (
+            SELECT * FROM QNA_BOARD 
+            ORDER BY createdAt ${orderDirection}  <!-- 정렬 방향 반영 -->
+        ) f
+    ) 
+    WHERE r BETWEEN #{startNo} AND #{endNo} <!-- startNo와 endNo 파라미터 사용 -->
+</select>
+
+</mapper>

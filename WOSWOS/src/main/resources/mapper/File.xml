@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+   "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.iclass.wos.mapper.QnaFileMapper">
+
+    <!-- 파일 정보 저장 -->
+    <insert id="insertFiles" parameterType="QnaFileDto">
+        INSERT INTO QNA_FILE (file_id, board_id, file_name, file_path, upload_date)
+        VALUES (qna_file_seq.nextval, #{board_id}, #{file_Name}, #{file_Path}, #{upload_Date})
+    </insert>
+    
+    <!-- 여러 파일 정보 저장 (한 번에 삽입) -->
+    <insert id="insert" parameterType="QnaFileDto">
+    INSERT INTO QNA_FILE (file_id, board_id, file_name, file_path, upload_date)
+    VALUES (qna_file_seq.nextval, #{board_id}, #{file_Name}, #{file_Path}, #{upload_Date})
+	</insert>   
+	
+	<!-- 특정 게시글에 대한 파일 리스트 조회 -->
+	<select id="selectFilesByBoardId" parameterType="int" resultType="QnaFileDto">
+    SELECT * FROM QNA_FILE WHERE board_id = #{board_id}
+    </select>
+    
+    <!-- 게시글이 삭제 됬을 때, 파일은 파일 로그 테이블에 저장 -->
+    <update id="deleteByPostId" parameterType="int">
+	  UPDATE QNA_FILE
+	  SET is_deleted = 'Y', deleted_at = SYSDATE
+	  WHERE board_id = #{postId}
+	</update>
+	
+	 <delete id="deleteByFilePath" parameterType="string">
+        DELETE FROM QNA_FILE
+        WHERE file_path = #{file_Path}
+    </delete>
+	
+</mapper>
